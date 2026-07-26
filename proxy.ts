@@ -15,13 +15,13 @@ export const proxy = auth((request) => {
 
   if (isAdminRoute) {
     if (!user || user.role !== "ADMIN") {
-      return NextResponse.redirect(new URL("/", request.url));
+      return NextResponse.rewrite(new URL("/403", request.url));
     }
   }
 
   if (isProtectedApi) {
     if (!user || user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Akses ditolak. Membutuhkan izin otorisasi ADMIN." }, { status: 401 });
+      return NextResponse.json({ error: "Akses ditolak. Membutuhkan izin otorisasi ADMIN." }, { status: 403 });
     }
   }
 
