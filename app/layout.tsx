@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { inter, bricolage } from "@/components/ui/fonts";
+import { inter, bricolage } from "@/lib/fonts";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
