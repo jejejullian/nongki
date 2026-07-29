@@ -15,7 +15,7 @@ export const proxy = auth((request) => {
 
   if (isAdminRoute) {
     if (!user || user.role !== "ADMIN") {
-      return NextResponse.rewrite(new URL("/403", request.url));
+      return NextResponse.redirect(new URL("/", request.url));
     }
   }
 
